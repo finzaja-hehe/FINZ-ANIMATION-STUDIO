@@ -1,0 +1,20 @@
+name: Ekstrak zip
+on:
+  workflow_dispatch:
+  push:
+    paths: ['*.zip', '.github/workflows/ekstrak.yml']
+permissions:
+  contents: write
+jobs:
+  ekstrak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ls *.zip || exit 0
+          for f in *.zip; do unzip -o "$f" && rm "$f"; done
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "ekstrak zip"
+          git push
